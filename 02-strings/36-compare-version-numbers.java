@@ -1,0 +1,38 @@
+/**
+ * Problem 36: Compare Version Numbers
+ * 
+ * Compare two version numbers version1 and version2.
+ * 
+ * Approach:
+ * 1. Split versions by "."
+ * 2. Compare numeric values level by level
+ * 3. Handle different lengths by treating missing as 0
+ * 
+ * Time Complexity: O(n + m)
+ * Space Complexity: O(n + m)
+ */
+
+public class CompareVersionNumbers {
+    
+    public int compareVersion(String version1, String version2) {
+        String[] v1 = version1.split("\\.");
+        String[] v2 = version2.split("\\.");
+        
+        int maxLen = Math.max(v1.length, v2.length);
+        
+        for (int i = 0; i < maxLen; i++) {
+            int num1 = i < v1.length ? Integer.parseInt(v1[i]) : 0;
+            int num2 = i < v2.length ? Integer.parseInt(v2[i]) : 0;
+            
+            if (num1 < num2) return -1;
+            if (num1 > num2) return 1;
+        }
+        
+        return 0;
+    }
+    
+    public static void main(String[] args) {
+        CompareVersionNumbers solution = new CompareVersionNumbers();
+        System.out.println(solution.compareVersion("1.01", "1.001")); // 0
+    }
+}
